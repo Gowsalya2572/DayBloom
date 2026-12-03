@@ -1,0 +1,1 @@
+export default function PageHeader({eyebrow,title,description,action}){return <div className="page-head"><div><div className="eyebrow">{eyebrow}</div><h1 className="heading">{title}</h1>{description&&<p className="subheading">{description}</p>}</div>{action}</div>}

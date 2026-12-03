@@ -1,0 +1,2 @@
+import { X } from 'lucide-react';
+export default function Modal({title,onClose,children}){return <div className="modal-backdrop" role="presentation" onMouseDown={e=>e.target===e.currentTarget&&onClose()}><section className="modal" role="dialog" aria-modal="true" aria-label={title}><div className="modal-head"><div><div className="eyebrow">DayBloom</div><h2 className="section-title" style={{fontSize:22,marginTop:4}}>{title}</h2></div><button className="icon-btn" onClick={onClose} aria-label="Close dialog"><X size={19}/></button></div>{children}</section></div>}

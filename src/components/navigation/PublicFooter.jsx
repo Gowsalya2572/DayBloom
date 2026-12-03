@@ -1,0 +1,3 @@
+import { Link } from 'react-router-dom';
+import { Sprout } from 'lucide-react';
+export default function PublicFooter(){return <footer className="public-footer"><div className="footer-top"><Link to="/" className="public-brand"><span className="public-brand-icon"><Sprout size={20}/></span><span>DayBloom</span></Link><p>Grow a little every day. 🌿</p><nav aria-label="Footer navigation"><a href="/#home">Home</a><a href="/#features">Features</a><a href="/#about">About</a><Link to="/signin">Sign In</Link></nav></div><div className="footer-bottom">© {new Date().getFullYear()} DayBloom. Every small step matters.</div></footer>;}

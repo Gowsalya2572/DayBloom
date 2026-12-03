@@ -1,0 +1,7 @@
+import { useState } from 'react';
+import Modal from '../ui/Modal.jsx';
+export default function CompletionForm({activity,onClose,onSave}){
+ const [form,setForm]=useState({planned:activity.description||'',achieved:activity.achievement||'',learned:'',difficult:'',improve:'',actualDuration:activity.actualDuration||60});
+ const update=e=>setForm({...form,[e.target.name]:e.target.value});
+ return <Modal title="A moment to notice" onClose={onClose}><p className="subheading" style={{marginBottom:16}}>You showed up for <strong>{activity.title}</strong>. Take a breath and capture what matters.</p><form onSubmit={e=>{e.preventDefault();onSave(form);}}><div className="form-grid">{[['planned','What did I plan?'],['achieved','What did I actually achieve?'],['learned','What did I learn?'],['difficult','What was difficult?'],['improve','What should I improve?']].map(([name,label])=><div className="form-field full" key={name}><label htmlFor={`complete-${name}`}>{label}</label><textarea id={`complete-${name}`} name={name} value={form[name]} onChange={update}/></div>)}<div className="form-field"><label htmlFor="completion-minutes">Actual focus minutes</label><input id="completion-minutes" type="number" min="0" name="actualDuration" value={form.actualDuration} onChange={update}/></div></div><div className="modal-actions"><button type="button" className="btn btn-secondary" onClick={onClose}>Not now</button><button className="btn btn-primary">Save completion</button></div></form></Modal>;
+}
